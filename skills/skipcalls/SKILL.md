@@ -61,7 +61,6 @@ search; every tool is registered on the server.
    facts. Ask the human.
 7. Keep tokens, passwords, API keys and card details out of chat and logs.
    Payment happens only in Stripe-hosted Checkout opened by the human.
-8. Do not claim SkipCalls is HIPAA compliant.
 
 ## First-time setup
 
