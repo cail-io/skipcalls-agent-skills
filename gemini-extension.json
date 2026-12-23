@@ -1,0 +1,10 @@
+{
+  "name": "skipcalls",
+  "version": "1.0.0",
+  "description": "Run your SkipCalls AI phone receptionist: review calls and transcripts, edit greetings and transfer rules, book appointments, and text callers back.",
+  "mcpServers": {
+    "skipcalls": {
+      "httpUrl": "https://be.skipcalls.com/mcp"
+    }
+  }
+}
