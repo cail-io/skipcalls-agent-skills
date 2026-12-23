@@ -52,6 +52,8 @@
     "getCallDetails",
     "getCallHistory",
     "getCarrierForwardingInfo",
+    "getIntegrationActivity",
+    "getLeadActivity",
     "getOverview",
     "getTextConversation",
     "knowledge_create_page",
@@ -64,6 +66,7 @@
     "list_work",
     "listAgents",
     "listCallScenarios",
+    "listIntegrations",
     "listTextConversations",
     "loadSkill",
     "memory_forget",
@@ -98,7 +101,11 @@
     "update_work",
     "updateAgent",
     "updateOutbound",
-    "updateTimezone"
+    "updateTimezone",
+    "webhooks_create",
+    "webhooks_delete",
+    "webhooks_test",
+    "webhooks_update"
   ],
   "claudeAndCursorOnly": [
     "getBillingInfo",
