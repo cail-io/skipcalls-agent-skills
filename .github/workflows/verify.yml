@@ -18,5 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Frontmatter, secrets, signatures, live bytes and digests
-        run: node scripts/verify.mjs
+      - name: Frontmatter, secrets, signatures and tool names
+        run: node scripts/verify.mjs --offline
+      # The site is updated after a merge, so only the daily and manual runs compare with it.
+      - name: skipcalls.com matches this repo
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/verify.mjs --live

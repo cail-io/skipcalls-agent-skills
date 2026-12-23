@@ -8,10 +8,11 @@ Registration) safely.
 
 | Skill | Job |
 | --- | --- |
-| [`skipcalls`](skills/skipcalls/SKILL.md) | Connect, verify access, first-time setup, call forwarding, plan |
+| [`skipcalls`](skills/skipcalls/SKILL.md) | Connect, verify access, first-time setup, call forwarding |
 | [`skipcalls-receptionist`](skills/skipcalls-receptionist/SKILL.md) | Greetings, instructions, voice, Business Profile, Knowledge Base, scenarios, tasks, transfers, Lead Alerts, booking settings, estimates, Agent Functions |
 | [`skipcalls-calls-leads`](skills/skipcalls-calls-leads/SKILL.md) | Calls, transcripts, recording links, contacts, Needs you follow-ups, reminders, appointments |
 | [`skipcalls-messaging`](skills/skipcalls-messaging/SKILL.md) | SMS and email threads, texts, call follow-ups, outbound AI calls |
+| [`skipcalls-billing`](skills/skipcalls-billing/SKILL.md) | Plan, minutes and subscription checkout (Claude and Cursor only) |
 
 Every skill carries the same behavior rules: never guess IDs, read the
 account and business first, confirm right before every write, treat
@@ -75,11 +76,15 @@ the site repo); nobody edits the site copy by hand.
    or `$SKILLS_SIGNING_KEY`; the private key is never committed).
 3. `node scripts/verify.mjs --offline`, then commit.
 4. `node scripts/export-landing.mjs <site checkout>` and ship the site change.
-5. Push here. CI (`.github/workflows/verify.yml`, also daily) runs
-   `scripts/verify.mjs`: frontmatter, secret patterns, signatures, every
-   `allowed-tools` name present in `https://skipcalls.com/.well-known/mcp.json`,
-   and byte-for-byte equality with the live skipcalls.com files and index
-   digests. A red run means the site and this repo have drifted.
+5. Push here. CI (`.github/workflows/verify.yml`) runs `verify.mjs --offline` on
+   every push and pull request: frontmatter, secret patterns, signatures, and
+   every `allowed-tools` name present in `catalog/public-tools.json`. The daily
+   run adds `--live`: skipcalls.com must publish the same tool names and serve
+   these files byte for byte. A red daily run means the site and this repo have
+   drifted.
+
+`catalog/public-tools.json` is generated from the SkipCalls backend. Do not edit
+it by hand.
 
 ## MCP Registry
 

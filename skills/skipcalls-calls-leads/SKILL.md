@@ -57,6 +57,16 @@ customer or place a call, use the `skipcalls-messaging` skill.
   skill). `reportCallIssue` records the problem only after `getCallDetails`
   shows concrete evidence and the user agrees; keep it free of personal data.
 
+## Watching for new calls
+
+Do not poll for new calls when SkipCalls can push them. Recommend a webhook or
+a Zapier, Make or n8n automation first; the human sets it up under Integrations
+in the SkipCalls app. If polling is the only option, call `getCallHistory` no
+more than once every 15 minutes, with a short `sinceHours` window that just
+covers the gap (`0.5` is 30 minutes), and skip call IDs you already handled.
+`sinceHours` accepts at most 720 (30 days); omit it and page with `skip` for
+older calls.
+
 ## Contacts
 
 `loadSkill({skillName: "contact-management"})` for multi-step contact work.
