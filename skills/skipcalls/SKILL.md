@@ -1,6 +1,6 @@
 ---
 name: skipcalls
-description: Connect an AI agent to a SkipCalls account (AI phone receptionist) and finish first-time setup. Use when the user wants to connect SkipCalls, create or check their account, set up their first receptionist and phone number, forward their business line, connect a calendar, check their plan, or asks how SkipCalls works.
+description: Connect an AI agent to a SkipCalls account (AI phone receptionist) and finish first-time setup. Use when the user wants to connect SkipCalls, create or check their account, set up their first receptionist and phone number, forward their business line, connect a calendar, or asks how SkipCalls works.
 allowed-tools: getOverview getAccount listAgents business_qa_list_profiles statusReport loadSkill searchHelpCenter onboarding_get_status onboarding_list_business_categories onboarding_save_business_profile onboarding_create_receptionist onboarding_complete_receptionist_setup onboarding_start_calendar_connection getCarrierForwardingInfo runForwardingTestCall updateTimezone notification_settings_get notification_settings_update memory_list memory_remember memory_forget submit_feedback
 ---
 
@@ -11,8 +11,9 @@ business's calls, takes messages, books appointments, transfers to a person,
 and places outbound calls the owner asks for. This skill gets an agent
 connected and the account ready to take calls. Sibling skills cover the rest:
 `skipcalls-receptionist` (how the receptionist behaves), `skipcalls-calls-leads`
-(calls, contacts, follow-ups, appointments) and `skipcalls-messaging` (texts and
-outbound calls).
+(calls, contacts, follow-ups, appointments), `skipcalls-messaging` (texts and
+outbound calls) and `skipcalls-billing` (plan and checkout, Claude and Cursor
+only).
 
 `allowed-tools` lists SkipCalls MCP tool names. Your client may prefix them with
 the server name (for example `mcp__skipcalls__listAgents`).
@@ -42,9 +43,8 @@ the server name (for example `mcp__skipcalls__listAgents`).
 3. `statusReport` when the user asks how things are going.
 
 If a tool named here is missing from your tool list, use your client's tool
-search. The exception is `getBillingInfo` and `startSubscriptionCheckout`: only
-Claude and Cursor have them. In ChatGPT, Perplexity and every other client they
-do not exist, so do not search for them or call them.
+search. Plan and checkout tools exist only in Claude and Cursor and have their
+own skill, `skipcalls-billing`. In any other client do not search for them.
 
 ## Behavior rules
 
@@ -75,13 +75,9 @@ assistant's full onboarding guidance (optional, read silently).
 2. Business Profile: `onboarding_list_business_categories` for the category
    ID, then `onboarding_save_business_profile` with the name, category and
    address the human gave you (confirm first; it overwrites those fields).
-3. Plan (Claude and Cursor only; in any other client the human checks or
-   chooses a plan in the SkipCalls app, then you call `onboarding_get_status`
-   again): `getBillingInfo` shows the current plan, minutes and the exact plan
-   IDs. `startSubscriptionCheckout` creates a Stripe checkout link only after
-   the human confirms one exact plan, price, period and trial. The plan is
-   inactive until Stripe confirms payment, so check `getBillingInfo` again.
-   Cancelling or changing an existing plan happens in the SkipCalls app.
+3. Plan: in Claude and Cursor, use the `skipcalls-billing` skill. In any other
+   client the human checks or chooses a plan in the SkipCalls app, then you call
+   `onboarding_get_status` again.
 4. First receptionist: `onboarding_create_receptionist` (a phone number is
    assigned automatically; the user never buys one here). If a receptionist
    exists without a number, use `onboarding_complete_receptionist_setup`.
