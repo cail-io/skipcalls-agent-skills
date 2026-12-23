@@ -1,7 +1,7 @@
 ---
 name: skipcalls-receptionist
 description: Change how a SkipCalls AI receptionist handles calls - greetings, call instructions, voice, Business Profile answers, Knowledge Base pages, call scenarios, call tasks, transfer numbers, Lead Alerts, calendar booking settings, estimate prices and Agent Functions. Use when the user wants their receptionist to say, ask, know, book, transfer or alert something differently.
-allowed-tools: getOverview loadSkill searchHelpCenter listAgents getAgent updateAgent getAvailableVoices business_qa_list_profiles business_qa_list business_qa_create business_qa_update business_qa_delete knowledge_list_pages knowledge_get_page knowledge_create_page knowledge_update_page listCallScenarios call_scenarios_create call_scenarios_update call_scenarios_delete call_scenarios_reorder agent_tasks_list agent_tasks_add agent_tasks_delete transfer_numbers_list transfer_numbers_add transfer_numbers_update transfer_numbers_delete transfer_numbers_reorder lead_alerts_get lead_alerts_replace calendar_list calendar_update_settings estimates_get estimates_try estimates_update_prices estimates_undo estimates_set_enabled estimates_set_quote_on_calls estimates_confirm_assumption estimates_start_over agent_functions_list agent_functions_get_guide agent_functions_get_code agent_functions_run_tests agent_functions_create_http agent_functions_create_code agent_functions_update_code agent_functions_attach
+allowed-tools: getOverview loadSkill searchHelpCenter listAgents getAgent updateAgent previewReceptionistGreeting getAvailableVoices business_qa_list_profiles business_qa_list business_qa_create business_qa_update business_qa_delete knowledge_list_pages knowledge_get_page knowledge_create_page knowledge_update_page listCallScenarios call_scenarios_create call_scenarios_update call_scenarios_delete call_scenarios_reorder agent_tasks_list agent_tasks_add agent_tasks_delete transfer_numbers_list transfer_numbers_add transfer_numbers_update transfer_numbers_delete transfer_numbers_reorder lead_alerts_get lead_alerts_replace calendar_list calendar_update_settings estimates_get estimates_try estimates_update_prices estimates_undo estimates_set_enabled estimates_set_quote_on_calls estimates_confirm_assumption estimates_start_over agent_functions_list agent_functions_get_guide agent_functions_get_code agent_functions_run_tests agent_functions_create_http agent_functions_create_code agent_functions_update_code agent_functions_attach
 ---
 
 # SkipCalls: configure the receptionist
@@ -43,10 +43,15 @@ each write as production.
    byte; never shorten, translate or "improve" text they dictated.
 4. Send only the fields that change. `updateAgent` with a whole config can
    overwrite settings the user did not mention.
-5. Accepted is not delivered. After a write, read it back (`getAgent`,
-   `business_qa_list`, `knowledge_get_page`, `listCallScenarios`,
+5. Accepted is not delivered. After every `updateAgent`, call `getAgent` and
+   compare the saved values with what the user approved; never report the
+   change as done without it. After any other write, read it back too
+   (`business_qa_list`, `knowledge_get_page`, `listCallScenarios`,
    `transfer_numbers_list`, `lead_alerts_get`, `estimates_get`) and confirm the
    saved value matches before you say it is done.
+   If a tool says the account or plan does not include the feature, stop: do
+   not retry, reword the call or try another tool to get around it. Tell the
+   user which change was not saved.
 6. Recordings and previews are links. Share URLs the tools return; never
    download or re-host audio.
 7. Never invent business facts (prices, hours, addresses, policies, phone
@@ -65,7 +70,9 @@ each write as production.
 - How a whole call goes, greetings, voice: `updateAgent`
   (`incomingCallInstructions` for inbound, `instructions` for outbound,
   `welcomingVoiceMailMessageForContacts` / `welcomingVoiceMailMessageForOthers`
-  for greetings). Pick voices from `getAvailableVoices` by exact ID.
+  for greetings). Pick voices from `getAvailableVoices` by exact ID. Where
+  available (not in Claude), `previewReceptionistGreeting` returns an audio link
+  so the user can hear a greeting draft before you save it.
 - A specific situation with its own steps (emergency, quote request):
   Call Scenarios, `call_scenarios_*`, under 6,000 characters each, PRO plan or
   higher.

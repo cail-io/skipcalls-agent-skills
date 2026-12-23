@@ -57,7 +57,12 @@ You cannot reply inside an existing email or chat thread over MCP.
   `sendCallFollowUp` with channel EMAIL or SMS. The server picks the address
   (the contact's saved email, or the caller's number). Never pass another
   address and never switch channels without asking.
-- One-off text to an eligible number: `sendSms`.
+- One-off text: `sendSms`. The contact must have called or texted your
+  SkipCalls number first before you can send them an SMS; if not, offer to
+  place an outbound call instead. A call you placed to them does not count.
+  Check before drafting: `search` shows `can text: yes` or `can text: no` with
+  the reason. If they opted out or are blocked, do not text. If `sendSms`
+  refuses, do not retry.
 - Then, for a Needs you item, ask and mark it with `update_work`.
 
 ## Outbound calls
