@@ -4,7 +4,11 @@
   "title": "SkipCalls",
   "description": "Manage your SkipCalls AI receptionists, calls, contacts, and calendars.",
   "websiteUrl": "https://skipcalls.com/for-agents",
-  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/cail-io/skipcalls-agent-skills",
+    "source": "github"
+  },
+  "version": "1.0.1",
   "icons": [
     {
       "src": "https://skipcalls.com/icon.svg",
