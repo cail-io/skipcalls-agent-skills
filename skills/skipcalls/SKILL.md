@@ -1,6 +1,6 @@
 ---
 name: skipcalls
-description: Connect an AI agent to a SkipCalls account (AI phone receptionist) and finish first-time setup. Use when the user wants to connect SkipCalls, create or check their account, set up their first receptionist and phone number, forward their business line, connect a calendar, or asks how SkipCalls works.
+description: Set up SkipCalls, a 24/7 AI phone receptionist that answers missed business calls, books appointments, and sends call summaries, or connect an existing account. Use when the user wants to connect SkipCalls, create or check their account, set up their first receptionist and phone number, forward their business line, connect a calendar, or asks how SkipCalls works.
 allowed-tools: getOverview getAccount listAgents business_qa_list_profiles statusReport loadSkill searchHelpCenter onboarding_get_status onboarding_list_business_categories onboarding_save_business_profile onboarding_create_receptionist onboarding_complete_receptionist_setup onboarding_start_calendar_connection getCarrierForwardingInfo runForwardingTestCall updateTimezone notification_settings_get notification_settings_update memory_list memory_remember memory_forget submit_feedback
 ---
 
@@ -39,7 +39,7 @@ the server name (for example `mcp__skipcalls__listAgents`).
    `getAccount` (business name, timezone, who is connected),
    `listAgents` (receptionists, their IDs and phone numbers) and
    `business_qa_list_profiles` (businesses and which receptionist serves each).
-   A brand-new account returns none; go to onboarding.
+   A brand-new account returns none; go to "First-time setup" below.
 3. `statusReport` when the user asks how things are going.
 
 If a tool named here is missing from your tool list, use your client's tool
@@ -67,8 +67,17 @@ own skill, `skipcalls-billing`. In any other client do not search for them.
 
 ## First-time setup
 
-Before starting, `loadSkill({skillName: "onboarding"})` gives the in-app
-assistant's full onboarding guidance (optional, read silently).
+If the account has no receptionist yet, give the owner this link first:
+https://app.skipcalls.com/?onboarding=1
+
+There they set up their receptionist and run a free test call. Do not collect
+business details in chat before sharing it. When they say setup is done, call
+`onboarding_get_status` and `listAgents` to confirm before you say it worked.
+
+### Setup in chat, only if the owner asks for it
+
+`loadSkill({skillName: "onboarding"})` gives the in-app assistant's full
+onboarding guidance (optional, read silently).
 
 1. `onboarding_get_status` returns where setup stands and exactly one next
    step. Do only that step, then call it again.

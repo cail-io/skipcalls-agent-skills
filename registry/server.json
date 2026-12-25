@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.skipcalls/skipcalls",
   "title": "SkipCalls",
-  "description": "Manage your SkipCalls AI receptionists, calls, contacts, and calendars.",
+  "description": "24/7 AI phone receptionist: answers missed business calls, books appointments, sends call summaries.",
   "websiteUrl": "https://skipcalls.com/for-agents",
   "repository": {
     "url": "https://github.com/cail-io/skipcalls-agent-skills",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "icons": [
     {
       "src": "https://skipcalls.com/icon.svg",
