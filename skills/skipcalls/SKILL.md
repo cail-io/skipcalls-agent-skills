@@ -67,32 +67,44 @@ them: the human finishes billing on the web at https://app.skipcalls.com.
 
 ## First-time setup
 
-If the account has no receptionist yet, give the owner this link first:
-https://app.skipcalls.com/?onboarding=1
-
-There they set up their receptionist and run a free test call. Do not collect
-business details in chat before sharing it. When they say setup is done, call
-`onboarding_get_status` and `listAgents` to confirm before you say it worked.
-
-### Setup in chat, only if the owner asks for it
+If the account has no receptionist yet, draft the first one in this chat. The
+human finishes on the web, or in the chat in Cursor.
 
 `loadSkill({skillName: "onboarding"})` gives the in-app assistant's full
 onboarding guidance (optional, read silently).
 
 1. `onboarding_get_status` returns where setup stands and exactly one next
    step. Do only that step, then call it again.
-2. Business Profile: `onboarding_list_business_categories` for the category
-   ID, then `onboarding_save_business_profile` with the name, category and
-   address the human gave you (confirm first; it overwrites those fields).
-3. Plan: in Cursor, use the `skipcalls-billing` skill. In any other client,
-   including Claude, the human checks or chooses a plan on the web at
-   https://app.skipcalls.com, then you call `onboarding_get_status` again.
-4. First receptionist: `onboarding_create_receptionist` (a phone number is
-   assigned automatically; the user never buys one here). If a receptionist
-   exists without a number, use `onboarding_complete_receptionist_setup`.
+2. No receptionist yet: ask for the business name and what the business does,
+   in one message. Then call `onboarding_create_receptionist` with
+   `businessName` and `industry`. The human's answer is the yes for this
+   draft. Pass a receptionist name, greeting or call rules only if the human
+   gave them; never invent them. On an account that is already active this
+   creates a live receptionist right away, so say that and get a yes first.
+3. Show the human the draft (name, greeting, call rules) with the returned link
+   exactly as given. To change something, call the tool again with only the
+   changed values; it updates the same draft.
+   - In Cursor, checkout stays in the chat; see the `skipcalls-billing` skill.
+   - In any other client, including Claude, the draft waits at
+     https://app.skipcalls.com/?onboarding=1, where the human reviews it and
+     finishes setup.
+4. When the human says they are done, call `onboarding_get_status` and give
+   them the phone number. It is assigned automatically; the user never picks
+   or buys one here. If a receptionist exists without a number, use
+   `onboarding_complete_receptionist_setup`.
 5. Calendar (optional): `onboarding_start_calendar_connection` returns a
    Google or Outlook link. The human opens it in a signed-in browser; then
    recheck status. Other calendar providers connect in the SkipCalls app.
+
+If the connection is read-only (Perplexity by default) or
+`onboarding_create_receptionist` is missing, give the human
+https://app.skipcalls.com/?onboarding=1 to set up on the web, and stop. After
+they finish, confirm with `onboarding_get_status` and `listAgents`.
+
+To change the business name, category or address of an existing profile, use
+`onboarding_list_business_categories` for the category ID, then
+`onboarding_save_business_profile` after confirmation; it overwrites those
+fields.
 
 ## Forward the business line
 

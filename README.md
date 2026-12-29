@@ -4,8 +4,11 @@
 businesses. It answers missed calls, books appointments and sends you a summary
 of each call.
 
-New here? Set up your receptionist first:
-https://app.skipcalls.com/?onboarding=1
+New here? Connect SkipCalls and send: "Set up my SkipCalls receptionist". Your
+agent asks for your business name and what your business does, then saves a
+draft of your receptionist. Finish it at
+https://app.skipcalls.com/?onboarding=1, or in the chat in Cursor. If your
+connection is read-only, set up at that link instead.
 
 These agent skills teach Claude Code, Codex, Cursor and other
 skill-aware agents how to use the SkipCalls MCP server
