@@ -12,7 +12,7 @@ Registration) safely.
 | [`skipcalls-receptionist`](skills/skipcalls-receptionist/SKILL.md) | Greetings, instructions, voice, Business Profile, Knowledge Base, scenarios, tasks, transfers, Lead Alerts, booking settings, estimates, Agent Functions |
 | [`skipcalls-calls-leads`](skills/skipcalls-calls-leads/SKILL.md) | Calls, transcripts, recording links, contacts, Needs you follow-ups, reminders, appointments |
 | [`skipcalls-messaging`](skills/skipcalls-messaging/SKILL.md) | SMS and email threads, texts, call follow-ups, outbound AI calls |
-| [`skipcalls-billing`](skills/skipcalls-billing/SKILL.md) | Plan, minutes and subscription checkout (Claude and Cursor only) |
+| [`skipcalls-billing`](skills/skipcalls-billing/SKILL.md) | Plan, minutes and subscription checkout (Cursor only; other clients finish billing on the web) |
 
 Every skill carries the same behavior rules: never guess IDs, read the
 account and business first, confirm right before every write, treat

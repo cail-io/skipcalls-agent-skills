@@ -12,8 +12,7 @@ and places outbound calls the owner asks for. This skill gets an agent
 connected and the account ready to take calls. Sibling skills cover the rest:
 `skipcalls-receptionist` (how the receptionist behaves), `skipcalls-calls-leads`
 (calls, contacts, follow-ups, appointments), `skipcalls-messaging` (texts and
-outbound calls) and `skipcalls-billing` (plan and checkout, Claude and Cursor
-only).
+outbound calls) and `skipcalls-billing` (plan and checkout, Cursor only).
 
 `allowed-tools` lists SkipCalls MCP tool names. Your client may prefix them with
 the server name (for example `mcp__skipcalls__listAgents`).
@@ -43,8 +42,9 @@ the server name (for example `mcp__skipcalls__listAgents`).
 3. `statusReport` when the user asks how things are going.
 
 If a tool named here is missing from your tool list, use your client's tool
-search. Plan and checkout tools exist only in Claude and Cursor and have their
-own skill, `skipcalls-billing`. In any other client do not search for them.
+search. Plan and checkout tools exist only in Cursor and have their own skill,
+`skipcalls-billing`. In any other client, including Claude, do not search for
+them: the human finishes billing on the web at https://app.skipcalls.com.
 
 ## Behavior rules
 
@@ -84,9 +84,9 @@ onboarding guidance (optional, read silently).
 2. Business Profile: `onboarding_list_business_categories` for the category
    ID, then `onboarding_save_business_profile` with the name, category and
    address the human gave you (confirm first; it overwrites those fields).
-3. Plan: in Claude and Cursor, use the `skipcalls-billing` skill. In any other
-   client the human checks or chooses a plan in the SkipCalls app, then you call
-   `onboarding_get_status` again.
+3. Plan: in Cursor, use the `skipcalls-billing` skill. In any other client,
+   including Claude, the human checks or chooses a plan on the web at
+   https://app.skipcalls.com, then you call `onboarding_get_status` again.
 4. First receptionist: `onboarding_create_receptionist` (a phone number is
    assigned automatically; the user never buys one here). If a receptionist
    exists without a number, use `onboarding_complete_receptionist_setup`.

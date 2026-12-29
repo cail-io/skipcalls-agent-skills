@@ -1,7 +1,7 @@
 ---
 name: skipcalls-billing
-description: Check a SkipCalls plan, minutes and limits, and start a subscription checkout. Works only in Claude and Cursor. Use when the user asks which SkipCalls plan they have, how many minutes are left, what plans they can choose, or wants to subscribe.
-compatibility: Claude and Cursor only. Other clients do not have these tools.
+description: Check a SkipCalls plan, minutes and limits, and start a subscription checkout. Works only in Cursor; in other AI clients the user manages billing on the web. Use when the user asks which SkipCalls plan they have, how many minutes are left, what plans they can choose, or wants to subscribe.
+compatibility: Cursor only. Claude, ChatGPT and other clients do not have these tools; billing is finished on the web.
 allowed-tools: getOverview getAccount getBillingInfo startSubscriptionCheckout onboarding_get_status
 ---
 
@@ -11,9 +11,9 @@ Use the SkipCalls MCP server (`https://be.skipcalls.com/mcp`). If it is not
 connected yet, use the `skipcalls` skill first. `allowed-tools` lists SkipCalls
 MCP tool names; your client may prefix them with the server name.
 
-`getBillingInfo` and `startSubscriptionCheckout` exist only in Claude and
-Cursor. If you do not have them, do not search for them: the human checks or
-chooses a plan in the SkipCalls app at https://app.skipcalls.com.
+`getBillingInfo` and `startSubscriptionCheckout` exist only in Cursor. In any
+other client, including Claude, do not search for them: the human checks or
+chooses a plan on the web at https://app.skipcalls.com.
 
 ## Check the plan
 
