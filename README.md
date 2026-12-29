@@ -1,7 +1,13 @@
 # SkipCalls agent skills
 
-Agent skills for [SkipCalls](https://skipcalls.com), the AI phone receptionist
-for small businesses. They teach Claude Code, Codex, Cursor and other
+[SkipCalls](https://skipcalls.com) is a 24/7 AI phone receptionist for small
+businesses. It answers missed calls, books appointments and sends you a summary
+of each call.
+
+New here? Set up your receptionist first:
+https://app.skipcalls.com/?onboarding=1
+
+These agent skills teach Claude Code, Codex, Cursor and other
 skill-aware agents how to use the SkipCalls MCP server
 (`https://be.skipcalls.com/mcp`, OAuth 2.1 with PKCE and Dynamic Client
 Registration) safely.
