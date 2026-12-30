@@ -33,6 +33,7 @@
     "create_contact_note",
     "create_reminder",
     "create_upload_link",
+    "enable_receptionist",
     "estimates_confirm_assumption",
     "estimates_get",
     "estimates_set_enabled",
