@@ -31,6 +31,7 @@
     "cancel_temporary_agent_change",
     "cancelAppointment",
     "cancelCall",
+    "contact_support",
     "create_contact_note",
     "create_reminder",
     "create_upload_link",
